@@ -1,0 +1,11 @@
+import MerelyTrue.FactorialResidues
+
+open MerelyTrue.FactorialResidues
+
+#print axioms transitionInv_transition
+#print axioms transition_comp_inverse
+#print axioms representationFiber_card_le_two
+#print axioms transitionCount_factorialResidues_ge
+#print axioms transitionCount_sq_le_card_mul_weightedLineIncidence
+#print axioms weightedLineIncidence_le_diagonal_add_distinct
+#print axioms factorialResidues_cleared_eight_fifteenths

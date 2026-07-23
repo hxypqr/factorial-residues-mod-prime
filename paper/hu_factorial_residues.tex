@@ -1,0 +1,371 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\I}{\mathcal{I}}
+\newcommand{\id}{\mathrm{id}}
+
+\title{A Super-Square-Root Lower Bound for\\Factorial Residues Modulo a Prime}
+\author{Xiyu Hu}
+\date{July 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+For a prime $p$, let
+\[
+A_p=\{k!\pmod p:1\leq k<p\}.
+\]
+We prove the lower bound
+\[
+|A_p|\gg p^{8/15}.
+\]
+In particular, this breaks the square-root barrier for the number of distinct factorial residues modulo a prime.  The proof uses the identity
+\[
+(n+2)!=(n+1)!+\frac{((n+1)!)^2}{n!}
+\]
+inside $\F_p$, which produces many incidences with a family of fractional-linear maps.  After one application of Cauchy--Schwarz, the transition maps between two members of this family are affine lines of multiplicity at most two.  A Cartesian-product point-line incidence theorem of Stevens and de Zeeuw then gives the stated exponent.
+\end{abstract}
+
+\section{Introduction}
+
+Let $p$ be a prime and write
+\[
+A_p=\{k!\pmod p:1\leq k<p\}\subset \F_p^\times.
+\]
+A random-mapping heuristic suggests that $|A_p|$ should be asymptotic to
+$(1-e^{-1})p$, but even a positive-density lower bound is currently far beyond
+known methods.
+
+There is an elementary square-root lower bound.  Indeed, since $0!=1=1!$ as
+residue classes and
+\[
+\frac{k!}{(k-1)!}=k\qquad (1\leq k<p),
+\]
+one has $A_p/A_p=\F_p^\times$, and therefore $|A_p|\geq \sqrt{p-1}$.
+Grebennikov, Sagdeev, Semchankau and Vasilevskii improved the constant and
+proved
+\[
+|A_p|\geq (\sqrt{2}-o(1))p^{1/2};
+\]
+see \cite{GSSV}.  Average questions concerning the distribution of factorial
+residues were studied by Klurman and Munsch \cite{KM}; see also
+\cite{BLSS} for earlier work on the value set.
+
+The purpose of this note is to improve the exponent.
+
+\begin{theorem}\label{thm:main}
+For every prime $p$,
+\[
+|A_p|\gg p^{8/15},
+\]
+where the implied constant is absolute.
+\end{theorem}
+
+The argument is based on three consecutive factorials.  If
+\[
+x=n!,\qquad a=(n+1)!,\qquad z=(n+2)!,
+\]
+then
+\[
+z=a+\frac{a^2}{x}.
+\]
+Thus the sequence supplies $\gg p$ pairs $(x,a)\in A_p^2$ for which the
+fractional-linear expression $a+a^2/x$ again belongs to $A_p$.  For
+$a\in\F_p^\times$, define
+\[
+T_a(x)=a+\frac{a^2}{x}.
+\]
+The key algebraic observation is that
+\[
+T_b\circ T_a^{-1}
+\]
+is an affine map.  Consequently, after Cauchy--Schwarz, the relevant second
+moment is bounded by incidences between the Cartesian product $A_p\times A_p$
+and a set of affine lines.  The required incidence estimate is recalled in the
+next section.
+
+Throughout the paper, all implied constants are absolute.
+
+\section{A Cartesian-product incidence bound}
+
+For a set of points $\cP\subseteq \F_p^2$ and a set of affine lines $\cL$, let
+\[
+\I(\cP,\cL)=|\{(q,\ell)\in\cP\times\cL:q\in\ell\}|.
+\]
+We use the following theorem of Stevens and de Zeeuw
+\cite[Theorem~4]{SDZ}.
+
+\begin{theorem}[Stevens--de Zeeuw]\label{thm:sdz}
+There are absolute constants $c_0,C_0>0$ with the following property.  Let
+$X,Y\subseteq\F_p$, with $|X|=x\leq y=|Y|$, and let $\cL$ be a set of $N$
+distinct affine lines.  Suppose that
+\[
+xy^2\leq N^3
+\qquad\text{and}\qquad
+xN\leq c_0p^2.
+\]
+Then
+\[
+\I(X\times Y,\cL)
+\leq C_0\bigl(x^{3/4}y^{1/2}N^{3/4}+N\bigr).
+\]
+\end{theorem}
+
+We shall apply this theorem with $X=Y=A_p$ and $N=|A_p|^2$.
+
+\section{Many factorial transitions}
+
+Let $A=A_p$ and set $m=|A|$.  For $a,x\in\F_p^\times$, define
+\[
+T_a(x)=a+\frac{a^2}{x}.
+\]
+Consider the transition count
+\[
+\cN(A)=|\{(x,a)\in A^2:T_a(x)\in A\}|.
+\]
+
+\begin{lemma}\label{lem:many-transitions}
+For every odd prime $p$,
+\[
+\cN(A_p)\geq p-2.
+\]
+\end{lemma}
+
+\begin{proof}
+For each integer $n$ with $0\leq n\leq p-3$, put
+\[
+x=n!,\qquad a=(n+1)!,\qquad z=(n+2)!
+\]
+in $\F_p^\times$.  Although the definition of $A_p$ starts with $1!$, the
+residue $0!=1$ belongs to $A_p$ because $0!=1!$.  Hence $x,a,z\in A_p$.
+Moreover,
+\[
+\frac{a}{x}=n+1
+\]
+and therefore
+\[
+T_a(x)=a+\frac{a^2}{x}=a+(n+1)a=(n+2)a=z\in A_p.
+\]
+The resulting ordered pairs $(x,a)$ are distinct, since the pair determines
+$a/x=n+1$, and the residues $1,2,\ldots,p-2$ are distinct modulo $p$.
+Thus at least $p-2$ pairs are counted.
+\end{proof}
+
+\section{Cauchy--Schwarz and affine linearization}
+
+For $x\in A$, write
+\[
+R(x)=|\{a\in A:T_a(x)\in A\}|.
+\]
+Then $\cN(A)=\sum_{x\in A}R(x)$, so Cauchy--Schwarz gives
+\begin{equation}\label{eq:cauchy}
+\cN(A)^2
+\leq m\sum_{x\in A}R(x)^2
+= m\sum_{a,b\in A}M(a,b),
+\end{equation}
+where
+\[
+M(a,b)=|\{x\in A:T_a(x)\in A,\ T_b(x)\in A\}|.
+\]
+
+The map $T_a$ is injective on $\F_p^\times$, and its inverse on
+$\F_p\setminus\{a\}$ is
+\[
+T_a^{-1}(u)=\frac{a^2}{u-a}.
+\]
+Consequently,
+\begin{align*}
+T_b(T_a^{-1}(u))
+&=b+\frac{b^2}{a^2/(u-a)}\\
+&=\left(\frac ba\right)^2u+b-\frac{b^2}{a}.
+\end{align*}
+Define the affine line
+\begin{equation}\label{eq:line}
+\ell_{a,b}:\quad
+v=\left(\frac ba\right)^2u+b-\frac{b^2}{a}.
+\end{equation}
+For each $a,b\in A$, the substitution $u=T_a(x)$ is injective in $x$, and hence
+\begin{equation}\label{eq:M-incidence}
+M(a,b)
+\leq |\{u\in A:(u,\ell_{a,b}(u))\in A\times A\}|.
+\end{equation}
+The following elementary multiplicity bound is the other structural input.
+
+\begin{lemma}\label{lem:multiplicity}
+Let $p$ be odd and let $A\subseteq\F_p^\times$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.1em]
+\item $\ell_{a,b}$ is the identity line $v=u$ if and only if $a=b$.
+\item Every nonidentity affine line has at most two representations of the
+form $\ell_{a,b}$ with $(a,b)\in A^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write
+\[
+r=\frac ba.
+\]
+The slope and intercept of $\ell_{a,b}$ are respectively
+\[
+r^2
+\qquad\text{and}\qquad
+ar(1-r).
+\]
+The line is $v=u$ precisely when $r^2=1$ and $ar(1-r)=0$.  Since $a,r\neq0$
+and $p$ is odd, this forces $r=1$, that is, $a=b$.  The converse is immediate.
+
+Now suppose that $\ell_{a,b}=\ell_{c,d}$, and put $s=d/c$.  Equality of slopes
+implies $s=\pm r$.
+
+If $s=r$ and $r\neq1$, equality of intercepts gives
+\[
+ar(1-r)=cr(1-r),
+\]
+so $a=c$ and then $b=d$.  The case $r=1$ is the identity line already treated.
+
+If $s=-r$, equality of intercepts becomes
+\[
+ar(1-r)=-cr(1+r).
+\]
+When $r=-1$, the right-hand side is zero while the left-hand side is $-2a$,
+which is impossible.  When $r\neq-1$, the value of $c$ is uniquely determined
+by $(a,b)$, and then so is $d=cs$.  Thus a given nonidentity line has at most
+one representation with ratio $r$ and at most one with ratio $-r$.
+\end{proof}
+
+Let $\cL_A$ be the set of distinct nonidentity lines occurring among
+$\ell_{a,b}$ with $a,b\in A$.  From \eqref{eq:M-incidence} and
+Lemma~\ref{lem:multiplicity},
+\begin{equation}\label{eq:second-moment-incidence}
+\sum_{a,b\in A}M(a,b)
+\leq m^2+2\I(A\times A,\cL_A).
+\end{equation}
+Indeed, the $m$ diagonal pairs $a=b$ contribute at most $m$ each, and every
+nonidentity line occurs with multiplicity at most two.
+
+\section{Proof of the main theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The prime $p=2$ is harmless, so assume that $p$ is odd.  Let $A=A_p$ and
+$m=|A|$.
+
+Let $c_0$ be the constant from Theorem~\ref{thm:sdz}.  If
+\[
+m^3>c_0p^2,
+\]
+then $m\gg p^{2/3}$, which is stronger than the desired conclusion.  We may
+therefore suppose that
+\begin{equation}\label{eq:char-condition}
+m^3\leq c_0p^2.
+\end{equation}
+
+The set $\cL_A$ contains at most $m^2$ lines.  Enlarge it, if necessary, to a
+set $\widetilde{\cL}_A$ of exactly $m^2$ distinct affine lines.  This is possible
+because $m\leq p-1$, while there are $p^2$ nonvertical affine lines over
+$\F_p$.  Apply Theorem~\ref{thm:sdz} with
+\[
+X=Y=A,
+\qquad x=y=m,
+\qquad N=m^2.
+\]
+The condition $xy^2\leq N^3$ is $m^3\leq m^6$, and the characteristic
+condition is exactly \eqref{eq:char-condition}.  Hence
+\begin{align}
+\I(A\times A,\cL_A)
+&\leq \I(A\times A,\widetilde{\cL}_A)\notag\\
+&\ll m^{3/4}m^{1/2}(m^2)^{3/4}+m^2\notag\\
+&\ll m^{11/4}.
+\label{eq:incidence-final}
+\end{align}
+Combining \eqref{eq:cauchy}, \eqref{eq:second-moment-incidence} and
+\eqref{eq:incidence-final}, we obtain
+\[
+\cN(A)^2\ll m\bigl(m^2+m^{11/4}\bigr)\ll m^{15/4}.
+\]
+On the other hand, Lemma~\ref{lem:many-transitions} gives
+$\cN(A)\geq p-2$.  Therefore
+\[
+(p-2)^2\ll m^{15/4},
+\]
+and consequently
+\[
+m\gg p^{8/15}.
+\]
+After adjusting the absolute constant, this also covers the finitely many
+small primes.
+\end{proof}
+
+\begin{remark}
+The exponent $8/15$ comes directly from the Cartesian-product incidence
+exponent $11/4$: the transition count is $\gg p$, its square is bounded by
+$m\cdot m^{11/4}=m^{15/4}$, and hence $m\gg p^{2/(15/4)}=p^{8/15}$.
+Any improvement for the special line family \eqref{eq:line} would immediately
+strengthen Theorem~\ref{thm:main}.
+\end{remark}
+
+\section*{Author contribution and use of generative AI}
+
+The choice of the factorial-residue problem, the analogy with the author's
+earlier working memorandum on safe-prime self-power value sets, and the
+direction of transferring collision and incidence-geometric ideas in order to
+break the square-root barrier are contributions of Xiyu Hu.
+
+OpenAI's ChatGPT was used during exploratory work to propose and develop the
+specific fractional-linear family
+\[
+T_a(x)=a+\frac{a^2}{x},
+\]
+the Cauchy--Schwarz linearization into the affine lines \eqref{eq:line}, the
+line-multiplicity calculation, and the derivation of the exponent $8/15$.
+It also assisted with algebraic checks, literature lookup, exposition, and
+LaTeX preparation.  The generative AI system is not an author.  Xiyu Hu is the
+sole author and assumes responsibility for the final mathematical content of
+the manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{BLSS}
+W. D. Banks, F. Luca, I. E. Shparlinski and H. Stichtenoth,
+\emph{On the value set of $n!$ modulo a prime},
+Turkish J. Math. \textbf{29} (2005), no.~2, 169--174.
+
+\bibitem{GSSV}
+A. Grebennikov, A. Sagdeev, A. Semchankau and A. Vasilevskii,
+\emph{On the sequence $n!\bmod p$},
+Rev. Mat. Iberoam. \textbf{40} (2024), no.~2, 637--648.
+\href{https://doi.org/10.4171/RMI/1422}{doi:10.4171/RMI/1422}.
+
+\bibitem{KM}
+O. Klurman and M. Munsch,
+\emph{Distribution of factorials modulo $p$},
+J. Th\'eor. Nombres Bordeaux \textbf{29} (2017), no.~1, 169--177.
+\href{https://doi.org/10.5802/jtnb.974}{doi:10.5802/jtnb.974}.
+
+\bibitem{SDZ}
+S. Stevens and F. de Zeeuw,
+\emph{An improved point-line incidence bound over arbitrary fields},
+Bull. Lond. Math. Soc. \textbf{49} (2017), no.~5, 842--858.
+\href{https://doi.org/10.1112/blms.12077}{doi:10.1112/blms.12077}.
+
+\end{thebibliography}
+
+\end{document}
