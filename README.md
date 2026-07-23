@@ -1,6 +1,6 @@
 # A Super-Square-Root Lower Bound for Factorial Residues Modulo a Prime
 
-**Author:** Xiyu Hu (胡锡宇)
+**Author:** Xiyu Hu
 
 For a prime \(p\), let
 
