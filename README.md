@@ -88,7 +88,6 @@ See:
 - [Formalization status](docs/FORMALIZATION_STATUS.md)
 - [External theorem audit](docs/EXTERNAL_THEOREM_AUDIT.md)
 - [Verification record](docs/VERIFICATION.md)
-- [Erdős Problems submission draft](ERDOS_PROBLEMS_SUBMISSION.md)
 
 ## AI assistance disclosure
 
